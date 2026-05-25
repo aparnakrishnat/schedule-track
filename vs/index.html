@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Routine Progress Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="todayLabel"></p>
+          <h1>Routine Tracker</h1>
+        </div>
+        <div class="scoreboard" aria-label="Today's progress">
+          <span id="completeCount">0/0</span>
+          <strong id="progressPercent">0%</strong>
+        </div>
+      </header>
+
+      <section class="progress-band" aria-label="Progress overview">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="stats-grid">
+          <div>
+            <span id="activeCount">0</span>
+            <p>Active</p>
+          </div>
+          <div>
+            <span id="streakCount">0</span>
+            <p>Streak</p>
+          </div>
+          <div>
+            <span id="nextRoutine">--</span>
+            <p>Next</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel routine-form">
+          <h2>Add Routine</h2>
+          <form id="routineForm">
+            <label>
+              Name
+              <input id="routineName" name="routineName" type="text" maxlength="40" placeholder="Morning run" required>
+            </label>
+            <div class="field-row">
+              <label>
+                Time
+                <input id="routineTime" name="routineTime" type="time" required>
+              </label>
+              <label>
+                Goal
+                <input id="routineGoal" name="routineGoal" type="number" min="1" max="20" value="1" required>
+              </label>
+            </div>
+            <fieldset>
+              <legend>Days</legend>
+              <div class="day-grid" id="dayGrid">
+                <label><input type="checkbox" value="1" checked><span>Mon</span></label>
+                <label><input type="checkbox" value="2" checked><span>Tue</span></label>
+                <label><input type="checkbox" value="3" checked><span>Wed</span></label>
+                <label><input type="checkbox" value="4" checked><span>Thu</span></label>
+                <label><input type="checkbox" value="5" checked><span>Fri</span></label>
+                <label><input type="checkbox" value="6"><span>Sat</span></label>
+                <label><input type="checkbox" value="0"><span>Sun</span></label>
+              </div>
+            </fieldset>
+            <button class="primary-action" type="submit">+ Add</button>
+          </form>
+        </aside>
+
+        <section class="schedule-panel">
+          <div class="section-heading">
+            <h2>Today</h2>
+            <button class="ghost-action" id="resetDay" type="button" title="Clear today's progress">Reset</button>
+          </div>
+          <div class="routine-list" id="routineList"></div>
+          <p class="empty-state" id="emptyState">No routines scheduled today.</p>
+        </section>
+      </section>
+    </main>
+
+    <template id="routineTemplate">
+      <article class="routine-card">
+        <button class="check-button" type="button" title="Mark progress">✓</button>
+        <div class="routine-main">
+          <div class="routine-title-row">
+            <h3></h3>
+            <time></time>
+          </div>
+          <div class="routine-meter" aria-hidden="true">
+            <span></span>
+          </div>
+          <p class="routine-meta"></p>
+        </div>
+        <button class="delete-button" type="button" title="Delete routine">×</button>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
